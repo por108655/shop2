@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fruit Shop | ร้านผลไม้สด</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-icon"><i class="fa-solid fa-leaf"></i></span>
+        <span><strong>Fruit</strong> <b>shop</b><small>ผลไม้สดจากสวน</small></span>
+      </a>
+      <div class="nav-actions">
+        <a class="nav-link" href="#products">สินค้าทั้งหมด</a>
+        <button class="cart-button" id="openCart" type="button">
+          <i class="fa-solid fa-cart-shopping"></i> ตะกร้าสินค้า
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">FRESH • HEALTHY • NATURAL</p>
+        <h1>เติมความสดชื่น<br><span>ด้วยผลไม้คุณภาพ</span></h1>
+        <p>เลือกผลไม้ที่คุณชอบ แล้วเพิ่มลงตะกร้าได้เลย</p>
+        <a class="hero-link" href="#products">เลือกซื้อสินค้า <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="hero-art"><i class="fa-solid fa-apple-whole"></i><i class="fa-solid fa-lemon"></i><i class="fa-solid fa-seedling"></i></div>
+    </section>
+
+    <section class="shop" id="products">
+      <div class="section-heading">
+        <div><p class="eyebrow">OUR PRODUCTS</p><h2>เลือกซื้อผลไม้</h2></div>
+        <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="searchInput" type="search" placeholder="ค้นหาผลไม้..."></div>
+      </div>
+
+      <div class="category-list" id="categoryList">
+        <button class="category active" data-category="all">ทั้งหมด</button>
+        <button class="category" data-category="general">ผลไม้ทั่วไป</button>
+        <button class="category" data-category="berry">เบอร์รีและผลไม้ลูกเล็ก</button>
+        <button class="category" data-category="tropical">ผลไม้เมืองร้อน</button>
+        <button class="category" data-category="imported">ผลไม้ต่างประเทศ</button>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+      <p class="empty-message" id="emptyMessage" hidden>ไม่พบสินค้าที่ค้นหา</p>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="cartModal" aria-hidden="true">
+    <section class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="cart-header">
+        <div><p class="eyebrow">YOUR ORDER</p><h2 id="cartTitle">ตะกร้าสินค้า</h2></div>
+        <button class="icon-button" id="closeCart" aria-label="ปิดตะกร้า"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer">
+        <div class="total-row"><span>ยอดรวม</span><strong id="cartTotal">฿0</strong></div>
+        <button class="checkout-button" id="checkoutButton" type="button">ยืนยันคำสั่งซื้อ</button>
+        <p class="demo-note">ตัวอย่างนี้เป็นระบบสาธิต ยังไม่มีการชำระเงินจริง</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
